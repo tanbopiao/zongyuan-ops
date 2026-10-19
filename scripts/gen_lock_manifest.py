@@ -42,7 +42,7 @@ def sha256_of(path: str) -> str:
 def build_manifest() -> dict:
     files = tracked_files(ROOT)
     assets = {f: sha256_of(os.path.join(ROOT, f)) for f in files}
-    # 账本整体哈希：对规范化(去除可变时间戳与自身)的资产部分求值
+    # 账本整体哈希：对规范化(去除可变时间戳)的资产部分求值
     canonical = json.dumps(
         {"anchor": ANCHOR, "did": DID, "pack": PACK, "assets": assets},
         ensure_ascii=False,
@@ -55,12 +55,8 @@ def build_manifest() -> dict:
         "anchor": ANCHOR,
         "did": DID,
         "pack": PACK,
-        "lock_version": "1.0",
+        "lock_version": "1.1",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "git_hash": subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=ROOT, capture_output=True, text=True, check=True,
-        ).stdout.strip(),
         "ledger_sha256": ledger_hash,
         "asset_count": len(assets),
         "assets": assets,
