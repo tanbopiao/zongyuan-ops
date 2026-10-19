@@ -1,0 +1,10 @@
+# Python 编译缓存
+__pycache__/
+*.pyc
+
+# 本地快照目录（snapshot_store 算子运行时生成）
+.snapshots/
+
+# 系统与编辑器文件
+.DS_Store
+*.swp
