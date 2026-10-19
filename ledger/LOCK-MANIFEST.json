@@ -1,0 +1,18 @@
+{
+  "anchor": "Ω₀⊂⊙∞⊂Ω",
+  "did": "DID-BR-000002",
+  "pack": "L2_STEADY_KERNEL_PACK V1.0-LITE",
+  "lock_version": "1.0",
+  "generated_at": "2026-10-19T15:45:19+00:00",
+  "git_hash": "220a155b23b15d08797b375435d1e5eba88990a6",
+  "ledger_sha256": "2f133165dea850f91d36aafb1a77d8e67c340fd1c274b108d89af79006f805c1",
+  "asset_count": 6,
+  "assets": {
+    "README.md": "f0c407fa9670eecacd0181f67c1ccdcc04c72341eb5c4f595c7f387ed67bfeed",
+    "docs/operating-sop.md": "e7099531c248c3444efaddfd80bea5abbdb0d01eaaf96697ac5aa5cf2f853480",
+    "docs/startup-memory.md": "3490a90a0c6b03b594c9ff1b8b1b6722e1fa7d9817b7e9e738d51df3302a339a",
+    "operators/check_kernel_level.py": "fbf2c26c6794f16c3fa1407cce8b0d29f07877405f1c3e026c8bf521e693ec27",
+    "rules/META-RULE-018.json": "586e03ec2544c0837a48441b220d12f17f70def8aa5936ee9b94de48a880e15a",
+    "rules/META-RULE-022.json": "7bb941bde35c5c63ef7ed114bb5ac950cd318040d3735c6a417c43a5489840d9"
+  }
+}
