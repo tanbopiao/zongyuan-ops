@@ -24,11 +24,16 @@ PACK = "L2_STEADY_KERNEL_PACK V1.0-LITE"
 
 
 def tracked_files(root: str) -> list[str]:
-    """获取 git 仓库中所有受版本控制的文件（相对路径，排序稳定）。"""
+    """获取 git 仓库中所有受版本控制的文件（相对路径，排序稳定）。
+    排除账本自身，避免自指导致的哈希漂移。"""
     out = subprocess.run(
         ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True
     )
-    return sorted(f for f in out.stdout.splitlines() if f)
+    self_rel = os.path.relpath(LEDGER_PATH, root).replace("\\", "/")
+    return sorted(
+        f for f in out.stdout.splitlines()
+        if f and f != self_rel
+    )
 
 
 def sha256_of(path: str) -> str:
