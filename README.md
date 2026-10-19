@@ -16,6 +16,15 @@ zongyuan-ops/
 │   └── operating-sop.md              # 配套 SOP 与导入操作说明
 ├── ledger/
 │   └── LOCK-MANIFEST.json            # 全域资产哈希账本（锁档）
+├── workbench/
+│   ├── workbench-mint.html           # 个人工作台 · 薄荷绿 · 桌面版
+│   ├── workbench-mint-m.html         # 个人工作台 · 薄荷绿 · 移动版
+│   ├── workbench-mocha.html          # 个人工作台 · 摩卡棕 · 桌面版
+│   ├── workbench-mocha-m.html        # 个人工作台 · 摩卡棕 · 移动版
+│   ├── workbench-rose.html           # 个人工作台 · 玫瑰粉 · 桌面版
+│   ├── workbench-rose-m.html         # 个人工作台 · 玫瑰粉 · 移动版
+│   ├── workbench-amber.html          # 个人工作台 · 琥珀金 · 桌面版
+│   └── workbench-amber-m.html        # 个人工作台 · 琥珀金 · 移动版
 ├── operators/
 │   ├── check_kernel_level.py         # 能力1 内核等级自检算子（L0/L1/L2）
 │   ├── loop_breaker.py               # 能力2 死循环熔断检测算子
@@ -52,6 +61,23 @@ zongyuan-ops/
 
 - 门禁规则：`rules/META-RULE-023.json`（six_of_six，缺任一项自动降级 L1）
 - 自检入口：`python3 scripts/run_l2_selftest.py`（6/6 通过即 L2 就绪）
+
+## 个人工作台（workbench/）
+
+零依赖纯前端 HTML，双击直接用浏览器打开。数据存 localStorage，底部可导出/导入备份。
+
+**内核六能力落入工作台**：
+
+| 能力 | 工作台落地 |
+|------|-----------|
+| ① 独立算子校验层 | 表单入库前校验（金额/目标值合法性） |
+| ② 死循环熔断 | 800ms 重复提交熔断，toast 提示 |
+| ③ 快照断点持久存储 | 本地快照滚动保留 4 份，一键恢复 |
+| ④ 原子回滚 | 删除入撤销栈，「撤销删除」按钮 |
+| ⑤ 全域资产哈希账本 | 导出带 FNV-1a 校验和，导入强校验 |
+| ⑥ 短时原子执行调度 | 待办按 P0→P1→P2 排序推进 |
+
+**主题 × 端矩阵**：mint/mocha/rose/amber 四主题 × 桌面/移动两端 = 8 个独立 HTML，各主题色走 `:root` token。
 
 ## 部署步骤（目标智能体平台侧）
 
