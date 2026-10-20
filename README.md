@@ -17,6 +17,9 @@ zongyuan-ops/
 │   ├── delivery-pack-v1.0-lite.md    # 轻量交付包完整版（整体复制即用）
 │   ├── datalake-persist-layer.md     # 数据湖持久层索引（全量记忆寻址）
 │   └── archive-manifest.md           # 全域锁档归档清单
+├── kernel/
+│   ├── KERNEL-SNAPSHOT.json          # 本地持久层自治内核快照
+│   └── v1.2.0-datalake/              # 内核资产镜像（规则/算子/脚本/文档/账本）
 ├── ledger/
 │   └── LOCK-MANIFEST.json            # 全域资产哈希账本（锁档）
 ├── workbench/

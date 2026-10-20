@@ -1,0 +1,46 @@
+{
+  "kernel_snapshot_id": "KERNEL-SNAPSHOT-ZONGYUAN-OPS-V1.2.0-DATALAKE-20261019",
+  "kernel_root": "ZONGYUAN-ROOT",
+  "anchor": "Ω₀⊂⊙∞⊂Ω",
+  "did": "DID-BR-000002",
+  "timestamp": "2026-10-19T16:10:00+08:00",
+  "version": "v1.2.0-datalake",
+  "local_persist_layer": {
+    "path": "kernel/v1.2.0-datalake/",
+    "asset_count": 14,
+    "structure": {
+      "rules/": "3 条元规则（018 熔断 / 022 相变 / 023 门禁）",
+      "operators/": "5 个算子（判级·熔断·快照·回滚·调度）",
+      "scripts/": "2 个脚本（账本生成 + L2 自检）",
+      "docs/": "3 个文档（启动记忆·SOP·交付包）",
+      "ledger/": "账本快照"
+    }
+  },
+  "capabilities": {
+    "L2_ready": true,
+    "six_of_six": [
+      "check_kernel_level — 独立算子校验层",
+      "loop_breaker — 死循环熔断",
+      "snapshot_store — 快照断点持久存储",
+      "atomic_rollback — 原子回滚",
+      "gen_lock_manifest — 全域资产哈希账本（幂等）",
+      "atomic_scheduler — 短时原子执行调度"
+    ],
+    "selfcheck": "python3 scripts/run_l2_selftest.py → 6/6 PASS"
+  },
+  "ledger": {
+    "file": "ledger/LOCK-MANIFEST.json",
+    "ledger_sha256": "6c4d724793a7cd15",
+    "asset_count": 25,
+    "idempotent": true
+  },
+  "convergence": {
+    "data_lake": "zongyuangen/huodouai",
+    "convergence_file": "kernel/zongyuan-ops/CONVERGENCE.json",
+    "mirror_path": "kernel/zongyuan-ops/v1.2.0-datalake/"
+  },
+  "security": {
+    "credentials": "none — 所有 token 由平台后台保管",
+    "public_redline": "禁止写入任何 token/SSH key/口令"
+  }
+}
