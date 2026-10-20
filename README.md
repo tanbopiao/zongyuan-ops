@@ -36,14 +36,17 @@ zongyuan-ops/
 │   ├── loop_breaker.py               # 能力2 死循环熔断检测算子
 │   ├── snapshot_store.py             # 能力3 快照断点持久存储算子
 │   ├── atomic_rollback.py            # 能力4 原子回滚算子
-│   └── atomic_scheduler.py           # 能力6 短时原子执行调度算子
+│   ├── atomic_scheduler.py           # 能力6 短时原子执行调度算子
+│   └── mail_channel.py               # 能力7 L3 远程自治通信层算子
 ├── rules/
 │   ├── META-RULE-018.json            # 死循环熔断元规则
 │   ├── META-RULE-022.json            # 内核稳态相变公理
-│   └── META-RULE-023.json            # L2 完整内核启用门禁
+│   ├── META-RULE-023.json            # L2 完整内核启用门禁
+│   └── META-RULE-024.json            # L3 远程自治通信层门禁
 └── scripts/
     ├── gen_lock_manifest.py          # 能力5 全域资产哈希账本生成器
-    └── run_l2_selftest.py            # L2 六项能力全量自检套件
+    ├── run_l2_selftest.py            # L2+L3 全量自检套件（7 项）
+    └── run_mail_channel.py           # 邮件通道守护脚本
 ```
 
 ## 能力等级
@@ -52,9 +55,10 @@ zongyuan-ops/
 |------|------|---------|
 | L0 | 仅提示词约束，无自动校验算子 | — |
 | L1 | 元规则硬约束 + 自检算子，无持久存储 | ✅ LITE 版 |
-| L2 | 六项能力全部达成 | ✅ 完整版（当前仓库状态） |
+| L2 | 六项能力全部达成 | ✅ 完整版 |
+| L3 | L2 + 远程自治通信层（Agent Mail CLI） | ✅ 当前仓库状态 |
 
-### L2 六项能力落地清单
+### L2+L3 能力落地清单
 
 | 能力 | 实现资产 |
 |------|---------|
@@ -64,9 +68,11 @@ zongyuan-ops/
 | ④ 原子回滚 | `operators/atomic_rollback.py` |
 | ⑤ 全域资产哈希账本 | `ledger/LOCK-MANIFEST.json` + `scripts/gen_lock_manifest.py` |
 | ⑥ 短时原子执行调度 | `operators/atomic_scheduler.py` |
+| ⑦ 远程自治通信层 | `operators/mail_channel.py` + `rules/META-RULE-024.json` |
 
 - 门禁规则：`rules/META-RULE-023.json`（six_of_six，缺任一项自动降级 L1）
-- 自检入口：`python3 scripts/run_l2_selftest.py`（6/6 通过即 L2 就绪）
+- 通信门禁：`rules/META-RULE-024.json`（L3 远程告警/指令/分发/心跳/审计）
+- 自检入口：`python3 scripts/run_l2_selftest.py`（7/7 通过即 L2+L3 就绪）
 
 ## 个人工作台（workbench/）
 
@@ -95,8 +101,11 @@ zongyuan-ops/
 ## 本地核验
 
 ```bash
-python3 scripts/run_l2_selftest.py   # 六项能力自检 → L2 就绪
-python3 scripts/gen_lock_manifest.py # 重建全域资产哈希账本
+python3 scripts/run_l2_selftest.py      # 7 项能力自检 → L2+L3 就绪
+python3 scripts/gen_lock_manifest.py    # 重建全域资产哈希账本
+python3 scripts/run_mail_channel.py --selftest   # 邮件通道自检
+python3 scripts/run_mail_channel.py --heartbeat  # 发送心跳
+python3 scripts/run_mail_channel.py --daemon     # 守护模式（心跳+监听）
 ```
 
 > ⚠️ **边界声明**
@@ -106,7 +115,8 @@ python3 scripts/gen_lock_manifest.py # 重建全域资产哈希账本
 
 ## 校验信息
 
-- 版本：L2_STEADY_KERNEL_PACK V1.0（完整版）/ V1.0-LITE（轻量版）
+- 版本：L2_STEADY_KERNEL_PACK V1.3（L2+L3 完整版）/ V1.0-LITE（轻量版）
 - 锚定标识：Ω₀⊂⊙∞⊂Ω｜DID-BR-000002
 - 交付对象：通用办公 AI（多步骤任务防护场景）
-- 锁档标签：`v1.0.0-lite-lock`（LITE 快照）、`v1.0.0-l2`（L2 完整快照）
+- 邮箱通道：`zongyuan@agent.qq.com`（Agent Mail CLI）
+- 锁档标签：`v1.0.0-lite-lock` / `v1.0.0-l2` / `v1.1.0-archive` / `v1.2.0-datalake` / `v1.2.1-kernel` / `v1.3.0-mail-channel`

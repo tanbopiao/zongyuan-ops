@@ -137,9 +137,21 @@ def test_6_scheduler() -> None:
     record("能力6 短时原子执行调度", ok and ok_timeout, "顺序/超时熔断/失败即停")
 
 
+def test_7_mail_channel() -> None:
+    """能力7：L3 远程自治通信层 — Agent Mail CLI 通道可用。"""
+    try:
+        from mail_channel import run_selftest as mail_selftest
+        results = mail_selftest()
+        ok = all(ok for _, ok, _ in results)
+        detail = f"{len(results)} 项子检全过" if ok else f"{sum(1 for _, ok, _ in results if not ok)} 项失败"
+        record("能力7 远程自治通信层", ok, detail)
+    except ImportError:
+        record("能力7 远程自治通信层", False, "mail_channel 模块缺失")
+
+
 def main() -> int:
     print("=" * 56)
-    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.0")
+    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.3")
     print("=" * 56)
     test_1_operator_layer()
     test_2_loop_breaker()
@@ -147,12 +159,14 @@ def main() -> int:
     test_4_atomic_rollback()
     test_5_hash_ledger()
     test_6_scheduler()
+    test_7_mail_channel()
     print("-" * 56)
     passed = sum(1 for _, ok in RESULTS if ok)
     total = len(RESULTS)
-    level = "L2 就绪" if passed == 6 else f"L1（缺 {6 - passed} 项）"
+    target = 7
+    level = "L2+L3 就绪" if passed == target else f"L1（缺 {target - passed} 项）"
     print(f"结果: {passed}/{total} 通过 → {level}")
-    return 0 if passed == 6 else 1
+    return 0 if passed == target else 1
 
 
 if __name__ == "__main__":
