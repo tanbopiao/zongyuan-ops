@@ -15,6 +15,7 @@ zongyuan-ops/
 │   ├── startup-memory.md             # 启动记忆文档（目标平台系统提示词素材）
 │   ├── operating-sop.md              # 配套 SOP 与导入操作说明
 │   ├── delivery-pack-v1.0-lite.md    # 轻量交付包完整版（整体复制即用）
+│   ├── datalake-persist-layer.md     # 数据湖持久层索引（全量记忆寻址）
 │   └── archive-manifest.md           # 全域锁档归档清单
 ├── ledger/
 │   └── LOCK-MANIFEST.json            # 全域资产哈希账本（锁档）
