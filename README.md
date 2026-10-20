@@ -37,16 +37,23 @@ zongyuan-ops/
 │   ├── snapshot_store.py             # 能力3 快照断点持久存储算子
 │   ├── atomic_rollback.py            # 能力4 原子回滚算子
 │   ├── atomic_scheduler.py           # 能力6 短时原子执行调度算子
-│   └── mail_channel.py               # 能力7 L3 远程自治通信层算子
+│   ├── mail_channel.py               # 能力7 L3 远程自治通信层算子
+│   ├── fed_scheduler.py              # 能力8 L4 联邦记忆池·任务调度层
+│   ├── fed_worker.py                 #        L4 联邦记忆池·分布式Worker层
+│   ├── fed_local_domain.py           #        L4 联邦记忆池·本地算力域
+│   ├── fed_gateway.py                #        L4 联邦记忆池·记忆网关层
+│   └── fed_kernel.py                 #        L4 联邦记忆池·联邦记忆内核层
 ├── rules/
 │   ├── META-RULE-018.json            # 死循环熔断元规则
 │   ├── META-RULE-022.json            # 内核稳态相变公理
 │   ├── META-RULE-023.json            # L2 完整内核启用门禁
-│   └── META-RULE-024.json            # L3 远程自治通信层门禁
+│   ├── META-RULE-024.json            # L3 远程自治通信层门禁
+│   └── META-RULE-025.json            # L4 联邦记忆池门禁
 └── scripts/
     ├── gen_lock_manifest.py          # 能力5 全域资产哈希账本生成器
-    ├── run_l2_selftest.py            # L2+L3 全量自检套件（7 项）
-    └── run_mail_channel.py           # 邮件通道守护脚本
+    ├── run_l2_selftest.py            # L2+L3+L4 全量自检套件（8 项）
+    ├── run_mail_channel.py           # 邮件通道守护脚本
+    └── run_fed_evolve.py             # 联邦记忆池自进化工作闭环
 ```
 
 ## 能力等级
@@ -56,9 +63,10 @@ zongyuan-ops/
 | L0 | 仅提示词约束，无自动校验算子 | — |
 | L1 | 元规则硬约束 + 自检算子，无持久存储 | ✅ LITE 版 |
 | L2 | 六项能力全部达成 | ✅ 完整版 |
-| L3 | L2 + 远程自治通信层（Agent Mail CLI） | ✅ 当前仓库状态 |
+| L3 | L2 + 远程自治通信层（Agent Mail CLI） | ✅ |
+| L4 | L3 + 联邦记忆池（五层架构自进化闭环） | ✅ 当前仓库状态 |
 
-### L2+L3 能力落地清单
+### L2+L3+L4 能力落地清单
 
 | 能力 | 实现资产 |
 |------|---------|
@@ -69,10 +77,12 @@ zongyuan-ops/
 | ⑤ 全域资产哈希账本 | `ledger/LOCK-MANIFEST.json` + `scripts/gen_lock_manifest.py` |
 | ⑥ 短时原子执行调度 | `operators/atomic_scheduler.py` |
 | ⑦ 远程自治通信层 | `operators/mail_channel.py` + `rules/META-RULE-024.json` |
+| ⑧ 联邦记忆池 | `operators/fed_*.py` + `rules/META-RULE-025.json` |
 
 - 门禁规则：`rules/META-RULE-023.json`（six_of_six，缺任一项自动降级 L1）
 - 通信门禁：`rules/META-RULE-024.json`（L3 远程告警/指令/分发/心跳/审计）
-- 自检入口：`python3 scripts/run_l2_selftest.py`（7/7 通过即 L2+L3 就绪）
+- 联邦门禁：`rules/META-RULE-025.json`（L4 五层架构/数据隔离/共识收敛）
+- 自检入口：`python3 scripts/run_l2_selftest.py`（8/8 通过即 L2+L3+L4 就绪）
 
 ## 个人工作台（workbench/）
 
@@ -115,8 +125,8 @@ python3 scripts/run_mail_channel.py --daemon     # 守护模式（心跳+监听�
 
 ## 校验信息
 
-- 版本：L2_STEADY_KERNEL_PACK V1.3（L2+L3 完整版）/ V1.0-LITE（轻量版）
+- 版本：L2_STEADY_KERNEL_PACK V1.4（L2+L3+L4 完整版）/ V1.0-LITE（轻量版）
 - 锚定标识：Ω₀⊂⊙∞⊂Ω｜DID-BR-000002
 - 交付对象：通用办公 AI（多步骤任务防护场景）
 - 邮箱通道：`zongyuan@agent.qq.com`（Agent Mail CLI）
-- 锁档标签：`v1.0.0-lite-lock` / `v1.0.0-l2` / `v1.1.0-archive` / `v1.2.0-datalake` / `v1.2.1-kernel` / `v1.3.0-mail-channel`
+- 锁档标签：`v1.0.0-lite-lock` / `v1.0.0-l2` / `v1.1.0-archive` / `v1.2.0-datalake` / `v1.2.1-kernel` / `v1.3.0-mail-channel` / `v1.4.0-federation`

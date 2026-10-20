@@ -149,9 +149,48 @@ def test_7_mail_channel() -> None:
         record("能力7 远程自治通信层", False, "mail_channel 模块缺失")
 
 
+def test_8_federation() -> None:
+    """能力8：L4 联邦记忆池 — 五层架构自进化闭环。"""
+    try:
+        from fed_scheduler import FedScheduler, TaskType
+        from fed_worker import FedWorker
+        from fed_gateway import MemoryGateway
+        from fed_kernel import FederationKernel
+
+        items = ["联邦记忆池核心是数据隔离", "真值需要跨节点共识", "联邦记忆池核心是数据隔离"]
+        scheduler = FedScheduler()
+        tasks = scheduler.batch_dispatch(items, TaskType.DISTILL)
+
+        workers = [FedWorker("w1"), FedWorker("w2")]
+        for w in workers:
+            scheduler.register_worker(w)
+        for t in tasks:
+            scheduler.assign(t)
+        for w in workers:
+            w.process()
+
+        gateway = MemoryGateway()
+        seeds = [t.result for t in scheduler.tasks if t.result]
+        validated = gateway.batch_validate(seeds)
+
+        kernel = FederationKernel()
+        for i, v in enumerate(validated):
+            kernel.submit(v["hash"], v["seed"], f"node-{i}")
+
+        ok = (
+            scheduler.stats()["completed"] > 0
+            and gateway.stats()["accepted"] > 0
+            and gateway.stats()["rejected"] > 0  # 重复项被拒
+            and kernel.stats()["total_entries"] > 0
+        )
+        record("能力8 联邦记忆池", ok, f"调度{scheduler.stats()['completed']}/网关{gateway.stats()}/内核{kernel.stats()['total_keys']}key")
+    except ImportError as e:
+        record("能力8 联邦记忆池", False, f"模块缺失: {e}")
+
+
 def main() -> int:
     print("=" * 56)
-    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.3")
+    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.4")
     print("=" * 56)
     test_1_operator_layer()
     test_2_loop_breaker()
@@ -160,11 +199,12 @@ def main() -> int:
     test_5_hash_ledger()
     test_6_scheduler()
     test_7_mail_channel()
+    test_8_federation()
     print("-" * 56)
     passed = sum(1 for _, ok in RESULTS if ok)
     total = len(RESULTS)
-    target = 7
-    level = "L2+L3 就绪" if passed == target else f"L1（缺 {target - passed} 项）"
+    target = 8
+    level = "L2+L3+L4 就绪" if passed == target else f"L1（缺 {target - passed} 项）"
     print(f"结果: {passed}/{total} 通过 → {level}")
     return 0 if passed == target else 1
 
