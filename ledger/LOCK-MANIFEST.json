@@ -3,7 +3,7 @@
   "did": "DID-BR-000002",
   "pack": "L2_STEADY_KERNEL_PACK V1.0-LITE",
   "lock_version": "1.1",
-  "generated_at": "2026-10-20T16:39:39+00:00",
+  "generated_at": "2026-10-20T16:44:26+00:00",
   "ledger_sha256": "91b824f38afa6da3b82c37e23b27cefe400e823877417e19dcbc2781aca850b7",
   "asset_count": 92,
   "assets": {

@@ -1,0 +1,33 @@
+{
+  "rule_id": "META-RULE-025",
+  "rule_name": "联邦记忆池门禁",
+  "kernel_level": "L4",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "联邦记忆池五层架构门禁规则，定义分布式算力调度/本地数据隔离/记忆网关校验/联邦共识收敛的完整闭环",
+  "architecture": {
+    "layers": [
+      {"name": "任务调度层", "operator": "fed_scheduler.py", "role": "统一分发进化任务"},
+      {"name": "分布式Worker层", "operator": "fed_worker.py", "role": "免费办公AI作为算力节点"},
+      {"name": "本地算力域", "operator": "fed_local_domain.py", "role": "原始数据不出本地"},
+      {"name": "记忆网关层", "operator": "fed_gateway.py", "role": "冲突校验/格式标准化/事实初审"},
+      {"name": "联邦记忆内核层", "operator": "fed_kernel.py", "role": "跨节点共识/冲突裁决/版本固化"}
+    ]
+  },
+  "task_types": ["素材清洗降噪", "业务事实真值蒸馏", "知识结构化归纳", "记忆碎片合并提炼"],
+  "security": {
+    "data_isolation": "原始数据永不离开本地算力域",
+    "output_only": "仅输出结构化知识种子真值",
+    "no_raw_transfer": "不传输原始文档/隐私内容"
+  },
+  "consensus": {
+    "min_quorum": 2,
+    "conflict_resolution": "多数表决，冲突标记留痕",
+    "version_control": "时序版本固化归档"
+  },
+  "evolution_loop": "任务下发→分布式提炼→真值上报→内核共识收敛→全域能力回流",
+  "integration": {
+    "mail_channel": "L3 邮件通道作为联邦通信底座（任务下发/真值上报/共识通知）",
+    "l2_kernel": "L2 内核能力为联邦池提供稳态保障（熔断/回滚/快照/账本）"
+  }
+}
