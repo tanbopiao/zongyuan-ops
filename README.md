@@ -111,8 +111,9 @@ zongyuan-ops/
 ## 本地核验
 
 ```bash
-python3 scripts/run_l2_selftest.py      # 7 项能力自检 → L2+L3 就绪
+python3 scripts/run_l2_selftest.py      # 8 项能力自检 → L2+L3+L4 就绪
 python3 scripts/gen_lock_manifest.py    # 重建全域资产哈希账本
+python3 scripts/run_fed_evolve.py       # 联邦记忆池自进化闭环
 python3 scripts/run_mail_channel.py --selftest   # 邮件通道自检
 python3 scripts/run_mail_channel.py --heartbeat  # 发送心跳
 python3 scripts/run_mail_channel.py --daemon     # 守护模式（心跳+监听）
@@ -129,4 +130,4 @@ python3 scripts/run_mail_channel.py --daemon     # 守护模式（心跳+监听�
 - 锚定标识：Ω₀⊂⊙∞⊂Ω｜DID-BR-000002
 - 交付对象：通用办公 AI（多步骤任务防护场景）
 - 邮箱通道：`zongyuan@agent.qq.com`（Agent Mail CLI）
-- 锁档标签：`v1.0.0-lite-lock` / `v1.0.0-l2` / `v1.1.0-archive` / `v1.2.0-datalake` / `v1.2.1-kernel` / `v1.3.0-mail-channel` / `v1.4.0-federation`
+- 锁档标签：`v1.0.0-lite-lock` / `v1.0.0-l2` / `v1.1.0-archive` / `v1.2.0-datalake` / `v1.2.1-kernel` / `v1.3.0-mail-channel` / `v1.4.0-federation` / `v1.4.1-federation-complete` / `v1.4.2-local-persist`
