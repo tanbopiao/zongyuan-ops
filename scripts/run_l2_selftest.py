@@ -150,12 +150,14 @@ def test_7_mail_channel() -> None:
 
 
 def test_8_federation() -> None:
-    """能力8：L4 联邦记忆池 — 五层架构自进化闭环。"""
+    """能力8：L4 联邦记忆池 — 五层架构自进化闭环 + 回流 + 持久化。"""
     try:
+        import tempfile
         from fed_scheduler import FedScheduler, TaskType
         from fed_worker import FedWorker
         from fed_gateway import MemoryGateway
         from fed_kernel import FederationKernel
+        from fed_reflux import FedReflux
 
         items = ["联邦记忆池核心是数据隔离", "真值需要跨节点共识", "联邦记忆池核心是数据隔离"]
         scheduler = FedScheduler()
@@ -177,13 +179,34 @@ def test_8_federation() -> None:
         for i, v in enumerate(validated):
             kernel.submit(v["hash"], v["seed"], f"node-{i}")
 
+        consensus_results = []
+        for h in gateway.seen_hashes:
+            r = kernel.consensus(h, min_agreement=1)
+            if r.get("ok"):
+                consensus_results.append(r)
+                kernel.settle(h)
+
+        # 全埔回流
+        reflux = FedReflux()
+        reflux.sync_all(["w1", "w2"], consensus_results)
+
+        # 内核持久化
+        with tempfile.TemporaryDirectory() as td:
+            kpath = os.path.join(td, "kernel.json")
+            kernel.save(kpath)
+            kernel2 = FederationKernel()
+            kernel2.load(kpath)
+            persist_ok = kernel2.stats() == kernel.stats()
+
         ok = (
             scheduler.stats()["completed"] > 0
             and gateway.stats()["accepted"] > 0
-            and gateway.stats()["rejected"] > 0  # 重复项被拒
+            and gateway.stats()["rejected"] > 0
             and kernel.stats()["total_entries"] > 0
+            and reflux.stats()["synced_nodes"] == 2
+            and persist_ok
         )
-        record("能力8 联邦记忆池", ok, f"调度{scheduler.stats()['completed']}/网关{gateway.stats()}/内核{kernel.stats()['total_keys']}key")
+        record("能力8 联邦记忆池", ok, f"调度{scheduler.stats()['completed']}/共识{kernel.stats()['consensus_count']}/回流{reflux.stats()}/持久化{'OK' if persist_ok else 'FAIL'}")
     except ImportError as e:
         record("能力8 联邦记忆池", False, f"模块缺失: {e}")
 

@@ -16,6 +16,9 @@ from fed_scheduler import FedScheduler, TaskType  # noqa: E402
 from fed_worker import FedWorker  # noqa: E402
 from fed_gateway import MemoryGateway  # noqa: E402
 from fed_kernel import FederationKernel  # noqa: E402
+from fed_reflux import FedReflux  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def run_evolution(items, node_names=None, task_type=TaskType.DISTILL):
@@ -55,12 +58,22 @@ def run_evolution(items, node_names=None, task_type=TaskType.DISTILL):
             consensus_results.append(r)
             kernel.settle(h)
 
+    # ⑥ 全域能力回流
+    reflux = FedReflux()
+    reflux_result = reflux.sync_all(node_names, consensus_results)
+
+    # ⑦ 内核持久化
+    kernel_path = os.path.join(ROOT, "ledger", "federation-kernel.json")
+    kernel.save(kernel_path)
+
     return {
         "scheduler": scheduler.stats(),
         "gateway": gateway.stats(),
         "kernel": kernel.stats(),
         "consensus_results": len(consensus_results),
-        "evolution_loop": "dispatch→distill→validate→consensus→settle",
+        "reflux": reflux.stats(),
+        "persisted_to": kernel_path,
+        "evolution_loop": "dispatch→distill→validate→consensus→settle→reflux→persist",
     }
 
 
