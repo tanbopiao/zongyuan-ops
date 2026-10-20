@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""L2 完整内核自检套件：六项能力逐项验证，全部通过才算 L2 就绪。
+
+用法:
+    python3 scripts/run_l2_selftest.py
+
+退出码: 0 = 六项全过，L2 就绪；1 = 存在失败项。
+"""
+
+import hashlib
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "operators"))
+
+RESULTS: list = []
+
+
+def record(name: str, ok: bool, detail: str = "") -> None:
+    RESULTS.append((name, ok))
+    tag = "PASS" if ok else "FAIL"
+    print(f"[{tag}] {name}" + (f"  → {detail}" if detail else ""))
+
+
+def test_1_operator_layer() -> None:
+    """能力1：独立算子校验层 — check_kernel_level 判级正确。"""
+    from check_kernel_level import check_kernel_level
+    ok = (
+        check_kernel_level({}) == "L0"
+        and check_kernel_level({"独立算子校验层": True, "死循环熔断机制": True}) == "L1"
+        and check_kernel_level(
+            {
+                "独立算子校验层": True,
+                "死循环熔断机制": True,
+                "快照断点持久存储": True,
+                "原子回滚": True,
+                "全域资产哈希账本": True,
+                "短时原子执行调度": True,
+            }
+        ) == "L2"
+    )
+    record("能力1 独立算子校验层", ok, "L0/L1/L2 三档判级")
+
+
+def test_2_loop_breaker() -> None:
+    """能力2：死循环熔断 — 输出重复 / 上下文停滞均可触发。"""
+    from loop_breaker import LoopBreaker
+    b1 = LoopBreaker(max_identical=3, max_stagnant_rounds=99)
+    for _ in range(4):
+        if b1.check(output="X", context_sig="s1"):
+            break
+    ok1 = b1.trigger_reason != "未触发"
+    b2 = LoopBreaker(max_identical=99, max_stagnant_rounds=3)
+    for _ in range(4):
+        if b2.check(output=f"o{_}", context_sig="STUCK"):
+            break
+    ok2 = b2.trigger_reason != "未触发"
+    record("能力2 死循环熔断机制", ok1 and ok2, "重复输出+原地循环双信号")
+
+
+def test_3_snapshot() -> None:
+    """能力3：快照断点持久存储 — 写入/恢复/删除闭环。"""
+    import tempfile
+    from snapshot_store import SnapshotStore
+    with tempfile.TemporaryDirectory() as td:
+        store = SnapshotStore(base_dir=os.path.join(td, "snap"))
+        store.save("k", {"pos": 2})
+        ok = store.load("k")["pos"] == 2 and store.delete("k") is True
+    record("能力3 快照断点持久存储", ok, "本地 JSON 原子写")
+
+
+def test_4_atomic_rollback() -> None:
+    """能力4：原子回滚 — 异常自动复原。"""
+    from atomic_rollback import AtomicChange
+
+    class Flaky(dict):
+        def __setitem__(self, k, v):
+            if k == "boom":
+                raise RuntimeError
+            super().__setitem__(k, v)
+
+    state = Flaky({"a": 1})
+    txn = AtomicChange(state)
+    txn.stage("a", 99).stage("boom", 1)
+    try:
+        txn.commit()
+        ok = False
+    except RuntimeError:
+        ok = state.get("a") == 1 and "boom" not in state
+    record("能力4 原子回滚", ok, "两阶段提交+异常复原")
+
+
+def test_5_hash_ledger() -> None:
+    """能力5：全域资产哈希账本 — 账本存在且可复现。"""
+    path = os.path.join(ROOT, "ledger", "LOCK-MANIFEST.json")
+    if not os.path.exists(path):
+        record("能力5 全域资产哈希账本", False, "LOCK-MANIFEST.json 缺失")
+        return
+    m = json.load(open(path, encoding="utf-8"))
+    canonical = json.dumps(
+        {"anchor": m["anchor"], "did": m["did"], "pack": m["pack"], "assets": m["assets"]},
+        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    ).encode("utf-8")
+    ok = hashlib.sha256(canonical).hexdigest() == m["ledger_sha256"]
+    # 复核资产哈希（账本自身文件允许在生成后变化，跳过自指）
+    assets_ok = all(
+        hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() == h
+        for f, h in m["assets"].items() if f != "ledger/LOCK-MANIFEST.json"
+    )
+    record("能力5 全域资产哈希账本", ok and assets_ok, f"{m['asset_count']} 项资产哈希一致")
+
+
+def test_6_scheduler() -> None:
+    """能力6：短时原子执行调度 — 顺序执行 + 超时熔断 + 失败即停。"""
+    import time
+    from atomic_scheduler import AtomicScheduler, StepTimeout
+
+    def s1(ctx):
+        ctx["n"] = 1
+        return True
+
+    def bad(ctx):
+        raise ValueError
+
+    ok, ok_timeout = True, False
+    try:
+        AtomicScheduler(step_timeout=0.3).run([lambda c: time.sleep(1)])
+    except StepTimeout:
+        ok_timeout = True
+    try:
+        AtomicScheduler().run([s1, bad])
+        ok = False
+    except ValueError:
+        ok = True  # 失败即停
+    record("能力6 短时原子执行调度", ok and ok_timeout, "顺序/超时熔断/失败即停")
+
+
+def main() -> int:
+    print("=" * 56)
+    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.0")
+    print("=" * 56)
+    test_1_operator_layer()
+    test_2_loop_breaker()
+    test_3_snapshot()
+    test_4_atomic_rollback()
+    test_5_hash_ledger()
+    test_6_scheduler()
+    print("-" * 56)
+    passed = sum(1 for _, ok in RESULTS if ok)
+    total = len(RESULTS)
+    level = "L2 就绪" if passed == 6 else f"L1（缺 {6 - passed} 项）"
+    print(f"结果: {passed}/{total} 通过 → {level}")
+    return 0 if passed == 6 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

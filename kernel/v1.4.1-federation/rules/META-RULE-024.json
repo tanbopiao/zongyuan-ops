@@ -1,0 +1,42 @@
+{
+  "rule_id": "META-RULE-024",
+  "rule_name": "远程自治通信层门禁",
+  "kernel_level": "L3",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Agent Mail CLI 通道算子门禁规则，定义远程告警/指令/分发/心跳/审计的通信规范",
+  "constraints": {
+    "mail_alias": "zongyuan@agent.qq.com",
+    "cli_tool": "agently-cli",
+    "daily_send_quota": 50,
+    "requests_per_hour": 200,
+    "requests_per_minute": 10,
+    "max_attachment_count": 50,
+    "max_attachment_size_bytes": 20971520
+  },
+  "alert_levels": {
+    "CRITICAL": "内核崩溃/自检全失败/数据丢失",
+    "WARNING": "单项能力失败/熔断触发/回滚执行",
+    "INFO": "快照保存/账本更新/正常操作留痕",
+    "HEARTBEAT": "定期心跳保活",
+    "AUDIT": "关键操作审计留痕"
+  },
+  "subject_format": "[zongyuan-ops][LEVEL] title",
+  "command_format": "CMD: <command> [args...]",
+  "supported_commands": ["selftest", "snapshot", "status", "heartbeat", "halt"],
+  "security": {
+    "never_send": ["tokens", "ssh_keys", "passwords", "secrets", "credentials"],
+    "body_sanitization": "发送前必须剥离所有敏感字段（_sanitize）",
+    "redaction_marker": "***REDACTED***"
+  },
+  "gate": {
+    "must_pass_before_send": ["check_auth", "body_sanitization"],
+    "rate_limit_enforcement": true
+  },
+  "integration_points": {
+    "loop_breaker": "熔断触发 → send_alert(WARNING)",
+    "atomic_rollback": "回滚执行 → send_alert(INFO)",
+    "l2_selftest": "自检失败 → send_alert(CRITICAL)",
+    "lock_manifest": "账本更新 → send_audit_log(ledger_update)"
+  }
+}
