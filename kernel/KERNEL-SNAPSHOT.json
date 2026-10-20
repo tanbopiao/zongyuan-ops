@@ -1,46 +1,63 @@
 {
-  "kernel_snapshot_id": "KERNEL-SNAPSHOT-ZONGYUAN-OPS-V1.2.0-DATALAKE-20261019",
+  "kernel_snapshot_id": "KERNEL-SNAPSHOT-ZONGYUAN-OPS-V1.4.1-FEDERATION-20261020",
   "kernel_root": "ZONGYUAN-ROOT",
   "anchor": "Ω₀⊂⊙∞⊂Ω",
   "did": "DID-BR-000002",
-  "timestamp": "2026-10-19T16:10:00+08:00",
-  "version": "v1.2.0-datalake",
+  "timestamp": "2026-10-20T12:00:00+08:00",
+  "version": "v1.4.1-federation-complete",
   "local_persist_layer": {
-    "path": "kernel/v1.2.0-datalake/",
-    "asset_count": 14,
+    "path": "kernel/v1.4.1-federation/",
+    "asset_count": 37,
     "structure": {
-      "rules/": "3 条元规则（018 熔断 / 022 相变 / 023 门禁）",
-      "operators/": "5 个算子（判级·熔断·快照·回滚·调度）",
-      "scripts/": "2 个脚本（账本生成 + L2 自检）",
-      "docs/": "3 个文档（启动记忆·SOP·交付包）",
-      "ledger/": "账本快照"
+      "rules/": "5 条元规则（018 熔断 / 022 相变 / 023 门禁 / 024 L3通信 / 025 L4联邦）",
+      "operators/": "12 个算子（判级·熔断·快照·回滚·调度·邮件·联邦调度·Worker·本地域·网关·内核·回流）",
+      "scripts/": "4 个脚本（账本生成 + L2自检 + 邮件守护 + 联邦闭环）",
+      "docs/": "7 个文档（启动记忆·SOP·交付包·数据湖·归档·邮件SOP·联邦池）",
+      "ledger/": "全域哈希账本快照",
+      "workbench/": "8 个工作台 HTML（4主题×双端）"
     }
   },
   "capabilities": {
     "L2_ready": true,
-    "six_of_six": [
+    "L3_ready": true,
+    "L4_ready": true,
+    "eight_of_eight": [
       "check_kernel_level — 独立算子校验层",
       "loop_breaker — 死循环熔断",
       "snapshot_store — 快照断点持久存储",
       "atomic_rollback — 原子回滚",
       "gen_lock_manifest — 全域资产哈希账本（幂等）",
-      "atomic_scheduler — 短时原子执行调度"
+      "atomic_scheduler — 短时原子执行调度",
+      "mail_channel — L3 远程自治通信层（告警/指令/分发/心跳/审计）",
+      "federation_pool — L4 联邦记忆池（五层架构自进化闭环+回流+持久化）"
     ],
-    "selfcheck": "python3 scripts/run_l2_selftest.py → 6/6 PASS"
+    "selfcheck": "python3 scripts/run_l2_selftest.py → 8/8 PASS"
+  },
+  "federation_architecture": {
+    "layers": [
+      "任务调度层 fed_scheduler.py",
+      "分布式Worker层 fed_worker.py",
+      "本地算力域 fed_local_domain.py",
+      "记忆网关层 fed_gateway.py",
+      "联邦记忆内核层 fed_kernel.py",
+      "全埔回流层 fed_reflux.py"
+    ],
+    "evolution_loop": "dispatch→distill→validate→consensus→settle→reflux→persist"
   },
   "ledger": {
     "file": "ledger/LOCK-MANIFEST.json",
-    "ledger_sha256": "6c4d724793a7cd15",
-    "asset_count": 25,
+    "ledger_sha256": "ef1c0f7ca31ea55a",
+    "asset_count": 52,
     "idempotent": true
   },
-  "convergence": {
-    "data_lake": "zongyuangen/huodouai",
-    "convergence_file": "kernel/zongyuan-ops/CONVERGENCE.json",
-    "mirror_path": "kernel/zongyuan-ops/v1.2.0-datalake/"
-  },
+  "tags": [
+    "v1.0.0-lite-lock", "v1.0.0-l2", "v1.1.0-archive",
+    "v1.2.0-datalake", "v1.2.1-kernel", "v1.3.0-mail-channel",
+    "v1.4.0-federation", "v1.4.1-federation-complete"
+  ],
   "security": {
     "credentials": "none — 所有 token 由平台后台保管",
-    "public_redline": "禁止写入任何 token/SSH key/口令"
+    "public_redline": "禁止写入任何 token/SSH key/口令",
+    "mail_sanitize": "_sanitize() 自动剥离 token/secret/password"
   }
 }
