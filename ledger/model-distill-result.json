@@ -1,0 +1,142 @@
+{
+  "model": {
+    "name": "generic-llm",
+    "provider": "generic",
+    "params": {}
+  },
+  "dimensions": {
+    "知识蒸馏": 4,
+    "能力蒸馏": 4,
+    "认知蒸馏": 4
+  },
+  "results": {
+    "knowledge": [
+      {
+        "topic": "联邦记忆池",
+        "model": "generic-llm",
+        "truths": [
+          "联邦记忆池 核心真值 1",
+          "联邦记忆池 核心真值 2",
+          "联邦记忆池 核心真值 3"
+        ],
+        "hash": "6b2c8f22f23e51ef",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "topic": "死循环熔断",
+        "model": "generic-llm",
+        "truths": [
+          "死循环熔断 核心真值 1",
+          "死循环熔断 核心真值 2",
+          "死循环熔断 核心真值 3"
+        ],
+        "hash": "145926ee3732d1fe",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "topic": "原子回滚",
+        "model": "generic-llm",
+        "truths": [
+          "原子回滚 核心真值 1",
+          "原子回滚 核心真值 2",
+          "原子回滚 核心真值 3"
+        ],
+        "hash": "5d36dd229b71feb4",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "topic": "哈希账本",
+        "model": "generic-llm",
+        "truths": [
+          "哈希账本 核心真值 1",
+          "哈希账本 核心真值 2",
+          "哈希账本 核心真值 3"
+        ],
+        "hash": "50256d6237544538",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      }
+    ],
+    "capability": [
+      {
+        "capability": "check-level",
+        "model": "generic-llm",
+        "operator_code": "def check_level():\n    # 蒸馏自 generic-llm\n    pass\n",
+        "dependencies": "zero",
+        "hash": "618e383c84f10e00",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "capability": "loop-break",
+        "model": "generic-llm",
+        "operator_code": "def loop_break():\n    # 蒸馏自 generic-llm\n    pass\n",
+        "dependencies": "zero",
+        "hash": "2f2fb165a976e89a",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "capability": "snapshot",
+        "model": "generic-llm",
+        "operator_code": "def snapshot():\n    # 蒸馏自 generic-llm\n    pass\n",
+        "dependencies": "zero",
+        "hash": "d5ac85b72c214aac",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "capability": "rollback",
+        "model": "generic-llm",
+        "operator_code": "def rollback():\n    # 蒸馏自 generic-llm\n    pass\n",
+        "dependencies": "zero",
+        "hash": "a62aeb18ad9bd5e8",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      }
+    ],
+    "cognition": [
+      {
+        "pattern": "稳态收敛",
+        "model": "generic-llm",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "稳态收敛 认知模式蒸馏自 generic-llm",
+          "consensus_ready": true
+        },
+        "hash": "3906f9655fb30878",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "pattern": "公理校验",
+        "model": "generic-llm",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "公理校验 认知模式蒸馏自 generic-llm",
+          "consensus_ready": true
+        },
+        "hash": "8b9afc2b73e55267",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "pattern": "共识裁决",
+        "model": "generic-llm",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "共识裁决 认知模式蒸馏自 generic-llm",
+          "consensus_ready": true
+        },
+        "hash": "4a9aa69b5d9ca719",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      },
+      {
+        "pattern": "全域回流",
+        "model": "generic-llm",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "全域回流 认知模式蒸馏自 generic-llm",
+          "consensus_ready": true
+        },
+        "hash": "6dea967698c5be1d",
+        "timestamp": "2026-10-22T01:17:55+0800"
+      }
+    ]
+  },
+  "total_distilled": 12,
+  "timestamp": "2026-10-22T01:17:55+0800"
+}
