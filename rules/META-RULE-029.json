@@ -1,0 +1,41 @@
+{
+  "rule_id": "META-RULE-029",
+  "rule_name": "同构演化引擎 IEE 门禁",
+  "kernel_level": "L7",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "同构演化引擎 IEE 自治进化内核门禁，定义环境交互→经验提炼→稳态评估→版本归档完整迭代闭环",
+  "engine": {
+    "name": "IEE (Isomorphic Evolution Engine)",
+    "origin": "火斗云智AIOS自治进化内核",
+    "operator": "iee_engine.py"
+  },
+  "three_roles": [
+    {"role": "本体稳态维持", "description": "固化核心规则、真值基线、运行状态，防止人设崩坏/逻辑断裂/世界观漂移"},
+    {"role": "因果与真值校验", "description": "协同因果分析引擎、真值域、记忆网关，校验推理链/知识引用/输出结果"},
+    {"role": "持续进化与版本归档", "description": "沉淀经验/偏差/策略调整为可复用进化资产，通过稳态评估后写入新版本"}
+  ],
+  "iteration_loop": [
+    {"step": 1, "phase": "环境交互", "method": "interact()", "role": "智能体与环境交互产生原始经验"},
+    {"step": 2, "phase": "经验提炼", "method": "distill_experience()", "role": "去噪、结构化提炼可复用经验"},
+    {"step": 3, "phase": "稳态评估", "method": "evaluate_stability()", "role": "公理校验+因果校验+真值校验+稳态校验"},
+    {"step": 4, "phase": "版本归档", "method": "archive_version()", "role": "通过评估的经验写入新版本+账本登记"}
+  ],
+  "evaluation_checks": ["axiom_check", "causal_check", "truth_check", "stability_check"],
+  "security": {
+    "no_free_drift": "禁止无约束自由漂移",
+    "truth_anchored": "真值锚定，结果必须有可回溯因果链",
+    "version_control": "所有变更版本化，不得静默覆盖",
+    "rejection_logged": "被拒绝的经验保留记录，不静默丢弃"
+  },
+  "integration": {
+    "l0_constitution": "IEE服从L0元宪法，不得修改种子",
+    "federation_kernel": "IEE归档版本可纳入联邦记忆内核共识",
+    "l2_kernel": "L2内核为IEE提供稳态保障（熔断/回滚/快照）"
+  },
+  "disambiguation": {
+    "not_IEEE_std": "不等于IEEE电气电子工程师学会",
+    "not_IEEE_interaction": "不是卡奥斯IEEE智能交互引擎国际标准",
+    "not_inline_exec": "不是内联执行环境Inline Execution Environment"
+  }
+}

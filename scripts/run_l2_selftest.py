@@ -294,9 +294,38 @@ def test_10_model_distill() -> None:
         record("能力10 三维算力蒸馏", False, f"模块缺失: {e}")
 
 
+def test_11_iee_engine() -> None:
+    """能力11：L7 同构演化引擎 IEE — 自治进化内核迭代闭环。"""
+    try:
+        import tempfile
+        from iee_engine import IEEEngine
+
+        with tempfile.TemporaryDirectory() as td:
+            iee = IEEEngine(kernel_dir=td)
+            iee.set_baseline(
+                rules={"no_hallucination": True},
+                truths={"federation": "verified"},
+                state={"version": 1},
+            )
+
+            results = iee.run_iterations(["环境输入1", "环境输入2", "环境输入3"])
+
+            ok = all([
+                iee.stats()["version"] == 3,
+                iee.stats()["experiences"] == 3,
+                iee.stats()["distilled"] == 3,
+                iee.stats()["evaluated"] == 3,
+                iee.stats()["archived"] == 3,
+                all(r["archived"] for r in results),
+            ])
+            record("能力11 同构演化引擎", ok, f"迭代{iee.stats()['experiences']}次/归档v{iee.stats()['version']}/闭环完整")
+    except ImportError as e:
+        record("能力11 同构演化引擎", False, f"模块缺失: {e}")
+
+
 def main() -> int:
     print("=" * 56)
-    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.7")
+    print("L2 完整内核自检套件  L2_STEADY_KERNEL_PACK V1.9")
     print("=" * 56)
     test_1_operator_layer()
     test_2_loop_breaker()
@@ -308,13 +337,14 @@ def main() -> int:
     test_8_federation()
     test_9_tech_replicate()
     test_10_model_distill()
+    test_11_iee_engine()
     print("-" * 56)
-    # 能力7为可选层，不计入必需通过项；必需项 = 能力1-6 + 能力8-10 = 9 项
+    # 能力7为可选层，不计入必需通过项；必需项 = 能力1-6 + 能力8-11 = 10 项
     required_names = {r[0] for r in RESULTS if "可选" not in r[0]}
     required_passed = sum(1 for name, ok in RESULTS if name in required_names and ok)
     required_total = len(required_names)
     optional_results = [(name, ok) for name, ok in RESULTS if name not in required_names]
-    level = "L2+L4+L5+L6 就绪" if required_passed == required_total else f"L1（缺 {required_total - required_passed} 项）"
+    level = "L2+L4+L5+L6+L7 就绪" if required_passed == required_total else f"L1（缺 {required_total - required_passed} 项）"
     skip_tag = 'SKIP'
     opt_summary = ", ".join(f"{n.split()[0]}={'PASS' if ok else skip_tag}" for n, ok in optional_results)
     print(f"结果: 必需 {required_passed}/{required_total} 通过 → {level}")
