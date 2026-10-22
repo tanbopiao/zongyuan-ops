@@ -1,0 +1,37 @@
+{
+  "source": "federation-memory-lite",
+  "whitepaper": "轻量复刻白皮书: federation-memory-lite",
+  "timestamp": "2026-10-22T01:07:11+0800",
+  "layers": [
+    {
+      "name": "core",
+      "role": "核心逻辑",
+      "code": "# 复刻: core\n# 零依赖轻量实现\npass\n",
+      "deps": "none",
+      "size": "minimal"
+    },
+    {
+      "name": "api",
+      "role": "接口层",
+      "code": "# 复刻: api\n# 零依赖轻量实现\npass\n",
+      "deps": "none",
+      "size": "minimal"
+    },
+    {
+      "name": "utils",
+      "role": "工具层",
+      "code": "# 复刻: utils\n# 零依赖轻量实现\npass\n",
+      "deps": "none",
+      "size": "minimal"
+    },
+    {
+      "name": "config",
+      "role": "配置层",
+      "code": "# 复刻: config\n# 零依赖轻量实现\npass\n",
+      "deps": "none",
+      "size": "minimal"
+    }
+  ],
+  "entry_point": "main.py",
+  "zero_dependency": true
+}

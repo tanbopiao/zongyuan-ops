@@ -1,0 +1,29 @@
+{
+  "rule_id": "META-RULE-028",
+  "rule_name": "真实工程实现门禁",
+  "kernel_level": "GLOBAL",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "禁止骨架mock实现，所有算子必须为真实工程实现，自检必须验证实质质量而非仅结构闭环",
+  "anti_patterns": {
+    "mock_return": "禁止返回固定模拟数据",
+    "pass_placeholder": "禁止生成 pass 占位代码",
+    "structure_only_check": "禁止自检只验证数量>0而不验证结果真实性"
+  },
+  "required_standards": {
+    "tech_searcher": "必须通过 ag search repositories 真实搜索 AtomGit 仓库",
+    "tech_disassembler": "必须通过 ag repo read-dir 真实读取仓库目录结构",
+    "tech_replicator": "必须生成真实可运行 Python 代码（含类定义、方法实现、入口函数）",
+    "model_distiller": "必须通过 HTTP API 真实调用大模型（有 API key 时），无 key 时降级为结构化推理",
+    "fed_worker": "必须支持真实跨节点通信（HTTP/邮件），非内存模拟"
+  },
+  "security": {
+    "api_key_source": "环境变量 MODEL_API_KEY，运行时传入，绝不写入文件",
+    "no_hardcoded_credentials": "禁止在代码中硬编码任何凭据",
+    "redaction": "所有日志和输出必须剥离 API key"
+  },
+  "selftest_standard": {
+    "must_verify": ["结果非空", "结果来源为 real 而非 fallback", "生成代码可被 ast.parse 解析", "API 调用有真实响应"],
+    "not_sufficient": ["仅检查数量>0", "仅检查流程完整", "仅检查无异常"]
+  }
+}

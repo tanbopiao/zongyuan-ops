@@ -1,0 +1,27 @@
+{
+  "rule_id": "META-RULE-026",
+  "rule_name": "通用技术轻量复刻门禁",
+  "kernel_level": "L5",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "通用技术轻量复刻全能架构门禁，定义八阶段全自动流水线规范",
+  "pipeline": [
+    {"step": 1, "name": "全自动搜索", "operator": "tech_searcher.py", "role": "全域仓库最新技术搜索"},
+    {"step": 2, "name": "全自动拆解", "operator": "tech_disassembler.py", "role": "技术架构拆解为组件"},
+    {"step": 3, "name": "全自动复刻", "operator": "tech_replicator.py", "role": "复刻技术实现"},
+    {"step": 4, "name": "全自动轻量化", "operator": "tech_lightweight.py", "role": "零依赖轻量工程落地"},
+    {"step": 5, "name": "全自动白皮书", "operator": "Ctech_pipeline.py::TechWhitepaper", "role": "提炼技术白皮书"},
+    {"step": 6, "name": "全自动推送", "operator": "tech_pipeline.py::TechPublisher", "role": "推送全域仓库"},
+    {"step": 7, "name": "全自动部署", "operator": "tech_pipeline.py::TechDeployer", "role": "部署到本地内核"},
+    {"step": 8, "name": "纳入联邦内核", "integration": "fed_scheduler.py", "role": "作为新TaskType纳入联邦记忆池"}
+  ],
+  "security": {
+    "zero_dependency": "轻量化后零外部依赖",
+    "data_isolation": "搜索结果不包含凭据",
+    "local_deploy": "部署仅写入本地内核目录"
+  },
+  "integration": {
+    "federation_kernel": "作为 fed_scheduler 的新 TaskType.REPLICATE 纳入联邦记忆池",
+    "l2_kernel": "L2 内核为复刻流水线提供稳态保障"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "rule_id": "META-RULE-023",
+  "rule_name": "L2 完整内核启用门禁（高阶权限）",
+  "version": "V1.0",
+  "rule_type": "meta_law",
+  "description": "仅当六项能力全部达成时，才允许执行高风险长链路工程任务；否则降级为 L1 低风险办公任务",
+  "l2_gate": {
+    "独立算子校验层": "operators/check_kernel_level.py",
+    "死循环熔断机制": "operators/loop_breaker.py + META-RULE-018",
+    "快照断点持久存储": "operators/snapshot_store.py",
+    "原子回滚": "operators/atomic_rollback.py",
+    "全域资产哈希账本": "ledger/LOCK-MANIFEST.json + scripts/gen_lock_manifest.py",
+    "短时原子执行调度": "operators/atomic_scheduler.py"
+  },
+  "enforce": "six_of_six",
+  "action": "六项全过 → 解锁 L2 长链路工程任务；缺任一项 → 自动降级 L1，仅执行低风险多步骤办公任务",
+  "priority": "HIGHEST",
+  "disable_override": true,
+  "origin_pack": "L2_STEADY_KERNEL_PACK V1.0 (full)"
+}
