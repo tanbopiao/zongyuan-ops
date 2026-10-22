@@ -1,0 +1,28 @@
+{
+  "rule_id": "META-RULE-027",
+  "rule_name": "三维算力蒸馏门禁",
+  "kernel_level": "L6",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "任意大模型基座全自动三维算力蒸馏机制门禁，定义知识/能力/认知三维蒸馏规范",
+  "dimensions": [
+    {"axis": "知识蒸馏", "operator": "distill_knowledge()", "role": "从大模型蒸馏知识到结构化真值"},
+    {"axis": "能力蒸馏", "operator": "distill_capability()", "role": "从大模型蒸馏能力到工程算子"},
+    {"axis": "认知蒸馏", "operator": "distill_cognition()", "role": "从大模型蒸馏认知模式到联邦记忆"}
+  ],
+  "model_base": {
+    "supported": "任意大模型（GPT/Claude/Gemini/国产模型等）",
+    "abstraction": "ModelBase 类统一抽象",
+    "query": "model.query(prompt) 统一接口"
+  },
+  "security": {
+    "zero_dependency": "蒸馏后算子零外部依赖",
+    "data_isolation": "蒸馏过程不泄露模型 API key",
+    "truth_first": "真值优先，禁止幻觉蒸馏"
+  },
+  "integration": {
+    "federation_kernel": "蒸馏结果部署到联邦记忆内核持久化",
+    "fed_gateway": "认知蒸馏种子经记忆网关校验",
+    "fed_kernel": "认知蒸馏种子纳入联邦共识"
+  }
+}

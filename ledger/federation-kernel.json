@@ -1,0 +1,113 @@
+{
+  "memory": {
+    "c75a24fbd3b144920f421b8405647874e7064780bd9c1703047bb4604de21eca": [
+      {
+        "key": "c75a24fbd3b144920f421b8405647874e7064780bd9c1703047bb4604de21eca",
+        "value": {
+          "type": "distilled",
+          "content": [
+            "联邦记忆池的核心是原始数据本地隔离"
+          ],
+          "source": "local"
+        },
+        "node": "worker-alpha",
+        "timestamp": "2026-10-20T23:43:03+0800"
+      }
+    ],
+    "15306bfdfcb5d7e6a177edddbfc1be4b2a395d968f3b97c6e4a5fcc87ba5edb3": [
+      {
+        "key": "15306bfdfcb5d7e6a177edddbfc1be4b2a395d968f3b97c6e4a5fcc87ba5edb3",
+        "value": {
+          "type": "distilled",
+          "content": [
+            "知识真值需要跨节点共识才能固化"
+          ],
+          "source": "local"
+        },
+        "node": "worker-beta",
+        "timestamp": "2026-10-20T23:43:03+0800"
+      }
+    ],
+    "4cafe3a4b57a3b9119e983b61434745e7ada160f3c93ed31a5133f7b801c4586": [
+      {
+        "key": "4cafe3a4b57a3b9119e983b61434745e7ada160f3c93ed31a5133f7b801c4586",
+        "value": {
+          "type": "distilled",
+          "content": [
+            "免费算力可以统一调度形成合力"
+          ],
+          "source": "local"
+        },
+        "node": "worker-gamma",
+        "timestamp": "2026-10-20T23:43:03+0800"
+      }
+    ],
+    "f1e861e8730798ef3afdefca81c036087a73a23f84cc0b9302169459af81b09e": [
+      {
+        "key": "f1e861e8730798ef3afdefca81c036087a73a23f84cc0b9302169459af81b09e",
+        "value": {
+          "type": "distilled",
+          "content": [
+            "冲突裁决采用多数表决机制"
+          ],
+          "source": "local"
+        },
+        "node": "worker-alpha",
+        "timestamp": "2026-10-20T23:43:03+0800"
+      }
+    ]
+  },
+  "conflicts": [],
+  "settled": {
+    "f1e861e8730798ef3afdefca81c036087a73a23f84cc0b9302169459af81b09e": {
+      "key": "f1e861e8730798ef3afdefca81c036087a73a23f84cc0b9302169459af81b09e",
+      "final_value": {
+        "type": "distilled",
+        "content": [
+          "冲突裁决采用多数表决机制"
+        ],
+        "source": "local"
+      },
+      "version": 1,
+      "settled_at": "2026-10-20T23:43:03+0800"
+    },
+    "15306bfdfcb5d7e6a177edddbfc1be4b2a395d968f3b97c6e4a5fcc87ba5edb3": {
+      "key": "15306bfdfcb5d7e6a177edddbfc1be4b2a395d968f3b97c6e4a5fcc87ba5edb3",
+      "final_value": {
+        "type": "distilled",
+        "content": [
+          "知识真值需要跨节点共识才能固化"
+        ],
+        "source": "local"
+      },
+      "version": 1,
+      "settled_at": "2026-10-20T23:43:03+0800"
+    },
+    "c75a24fbd3b144920f421b8405647874e7064780bd9c1703047bb4604de21eca": {
+      "key": "c75a24fbd3b144920f421b8405647874e7064780bd9c1703047bb4604de21eca",
+      "final_value": {
+        "type": "distilled",
+        "content": [
+          "联邦记忆池的核心是原始数据本地隔离"
+        ],
+        "source": "local"
+      },
+      "version": 1,
+      "settled_at": "2026-10-20T23:43:03+0800"
+    },
+    "4cafe3a4b57a3b9119e983b61434745e7ada160f3c93ed31a5133f7b801c4586": {
+      "key": "4cafe3a4b57a3b9119e983b61434745e7ada160f3c93ed31a5133f7b801c4586",
+      "final_value": {
+        "type": "distilled",
+        "content": [
+          "免费算力可以统一调度形成合力"
+        ],
+        "source": "local"
+      },
+      "version": 1,
+      "settled_at": "2026-10-20T23:43:03+0800"
+    }
+  },
+  "consensus_count": 4,
+  "saved_at": "2026-10-20T23:43:03+0800"
+}

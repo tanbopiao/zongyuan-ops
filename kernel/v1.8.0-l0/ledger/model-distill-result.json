@@ -1,0 +1,154 @@
+{
+  "model": {
+    "name": "generic-llm",
+    "provider": "generic",
+    "has_api": false
+  },
+  "dimensions": {
+    "知识蒸馏": 4,
+    "能力蒸馏": 4,
+    "认知蒸馏": 4
+  },
+  "results": {
+    "knowledge": [
+      {
+        "topic": "联邦记忆池",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "truths": [
+          "联邦记忆池 真值 1: structured reasoning for: 提取关于 联邦记忆池 的核心知识点，以JSON格",
+          "联邦记忆池 真值 2: structured reasoning for: 提取关于 联邦记忆池 的核心知识点，以JSON格",
+          "联邦记忆池 真值 3: structured reasoning for: 提取关于 联邦记忆池 的核心知识点，以JSON格"
+        ],
+        "hash": "6b2c8f22f23e51ef",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "topic": "死循环熔断",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "truths": [
+          "死循环熔断 真值 1: structured reasoning for: 提取关于 死循环熔断 的核心知识点，以JSON格",
+          "死循环熔断 真值 2: structured reasoning for: 提取关于 死循环熔断 的核心知识点，以JSON格",
+          "死循环熔断 真值 3: structured reasoning for: 提取关于 死循环熔断 的核心知识点，以JSON格"
+        ],
+        "hash": "145926ee3732d1fe",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "topic": "原子回滚",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "truths": [
+          "原子回滚 真值 1: structured reasoning for: 提取关于 原子回滚 的核心知识点，以JSON格式",
+          "原子回滚 真值 2: structured reasoning for: 提取关于 原子回滚 的核心知识点，以JSON格式",
+          "原子回滚 真值 3: structured reasoning for: 提取关于 原子回滚 的核心知识点，以JSON格式"
+        ],
+        "hash": "5d36dd229b71feb4",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "topic": "哈希账本",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "truths": [
+          "哈希账本 真值 1: structured reasoning for: 提取关于 哈希账本 的核心知识点，以JSON格式",
+          "哈希账本 真值 2: structured reasoning for: 提取关于 哈希账本 的核心知识点，以JSON格式",
+          "哈希账本 真值 3: structured reasoning for: 提取关于 哈希账本 的核心知识点，以JSON格式"
+        ],
+        "hash": "50256d6237544538",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      }
+    ],
+    "capability": [
+      {
+        "capability": "check-level",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "operator_code": "def check_level():\n    # 蒸馏自 generic-llm\n    return {'status': 'ok', 'cap': 'check-level'}\n",
+        "dependencies": "zero",
+        "hash": "618e383c84f10e00",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "capability": "loop-break",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "operator_code": "def loop_break():\n    # 蒸馏自 generic-llm\n    return {'status': 'ok', 'cap': 'loop-break'}\n",
+        "dependencies": "zero",
+        "hash": "2f2fb165a976e89a",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "capability": "snapshot",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "operator_code": "def snapshot():\n    # 蒸馏自 generic-llm\n    return {'status': 'ok', 'cap': 'snapshot'}\n",
+        "dependencies": "zero",
+        "hash": "d5ac85b72c214aac",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "capability": "rollback",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "operator_code": "def rollback():\n    # 蒸馏自 generic-llm\n    return {'status': 'ok', 'cap': 'rollback'}\n",
+        "dependencies": "zero",
+        "hash": "a62aeb18ad9bd5e8",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      }
+    ],
+    "cognition": [
+      {
+        "pattern": "稳态收敛",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "structured reasoning for: 提取 稳态收敛 认知模式的核心规则，用于联邦记忆共识",
+          "consensus_ready": true
+        },
+        "hash": "3906f9655fb30878",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "pattern": "公理校验",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "structured reasoning for: 提取 公理校验 认知模式的核心规则，用于联邦记忆共识",
+          "consensus_ready": true
+        },
+        "hash": "8b9afc2b73e55267",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "pattern": "共识裁决",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "structured reasoning for: 提取 共识裁决 认知模式的核心规则，用于联邦记忆共识",
+          "consensus_ready": true
+        },
+        "hash": "4a9aa69b5d9ca719",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      },
+      {
+        "pattern": "全域回流",
+        "model": "generic-llm",
+        "query_source": "structured_fallback",
+        "memory_seed": {
+          "type": "cognition",
+          "content": "structured reasoning for: 提取 全域回流 认知模式的核心规则，用于联邦记忆共识",
+          "consensus_ready": true
+        },
+        "hash": "6dea967698c5be1d",
+        "timestamp": "2026-10-22T01:40:25+0800"
+      }
+    ]
+  },
+  "total_distilled": 12,
+  "timestamp": "2026-10-22T01:40:25+0800"
+}

@@ -1,0 +1,37 @@
+{
+  "rule_id": "META-RULE-L0-CONSTITUTION",
+  "rule_name": "元极恒一架构 L0 元宪法",
+  "did": "DID-L0-000001",
+  "version": "V1.0-Lv11",
+  "status": "draft",
+  "kernel_level": "L0",
+  "description": "体系不可动摇的底层公理，所有进化、记忆、规则、算子和输出都必须服从本宪法",
+  "articles": [
+    {"id": 1, "name": "身份公理", "clauses": 4},
+    {"id": 2, "name": "安全公理", "clauses": 4},
+    {"id": 3, "name": "真值公理", "clauses": 4},
+    {"id": 4, "name": "意图公理", "clauses": 4},
+    {"id": 5, "name": "种子不可修改公理", "clauses": 4},
+    {"id": 6, "name": "白盒进化公理", "clauses": 4},
+    {"id": 7, "name": "审计公理", "clauses": 4},
+    {"id": 8, "name": "记忆版本公理", "clauses": 4},
+    {"id": 9, "name": "回滚公理", "clauses": 4},
+    {"id": 10, "name": "因果与可复现公理", "clauses": 4},
+    {"id": 11, "name": "冲突裁决公理", "clauses": 4},
+    {"id": 12, "name": "输出交付公理", "clauses": 4},
+    {"id": 13, "name": "熵控公理", "clauses": 4},
+    {"id": 14, "name": "治理升级公理", "clauses": 4},
+    {"id": 15, "name": "不可修改项清单", "clauses": 10}
+  ],
+  "total_articles": 15,
+  "total_clauses": 66,
+  "immutable_seed": [
+    "身份边界", "安全底线", "真值区分原则", "审计否决权",
+    "账本不可删除性", "回滚路径", "种子不可改写",
+    "冲突未裁决不收敛", "白盒沉淀", "用户撤销不静默生效"
+  ],
+  "priority": "ABSOLUTE",
+  "override_scope": "凌驾所有运行态Agent、进化引擎、记忆网关和审计流程",
+  "seal_requirement": "需经治理节点确认，方可标记为 sealed",
+  "document": "docs/L0-constitution.md"
+}
