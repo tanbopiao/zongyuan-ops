@@ -1,0 +1,38 @@
+{
+  "schema": "daotong-operator/v1",
+  "name": "zongyuan-ops",
+  "title": "算子运行时",
+  "motto": "算子入时，行必有账",
+  "ontology": "算子运行时：一切算子经运行时执行，执行必记账；无账之执行视为未发生。",
+  "operators": [
+    "ops.run.v1",
+    "ops.log.v1"
+  ],
+  "mcp_tools": [
+    "run",
+    "log"
+  ],
+  "mcp": {
+    "transport": "stdio",
+    "protocol": "JSON-RPC 2.0",
+    "entry": "mcp_server.py",
+    "dependencies": []
+  },
+  "license": "MIT",
+  "repos": [
+    "https://gitcode.com/zongyuangen/zongyuan-ops",
+    "https://atomgit.com/zongyuangen/zongyuan-ops"
+  ],
+  "catalog": "https://www.huodouai.com/daotong/daotong-catalog.json",
+  "keywords": [
+    "道统",
+    "宗源",
+    "MCP",
+    "Model-Context-Protocol",
+    "AI-Agent",
+    "算子",
+    "ZONGYUAN",
+    "zongyuan-ops",
+    "算子运行时"
+  ]
+}
