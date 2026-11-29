@@ -1,0 +1,9 @@
+[project]
+name = "zongyuan_ops"
+version = "0.1.0"
+description = "zongyuan-ops 算子运行时（算子入时，行必有账）"
+requires-python = ">=3.9"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
